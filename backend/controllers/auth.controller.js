@@ -12,7 +12,7 @@ export const signup = async(req, res) => {
 
         const user = await  User.findOne({mobile});
         if(user){
-            return res.status(400).json({error: "User already exists."});
+            return res.status(400).json({error: "Mobile number already exists."});
         }
         //Hashed password here
         const salt =  await bcrypt.genSalt(10);
@@ -40,7 +40,7 @@ export const signup = async(req, res) => {
             generateTokenAndSetCookie(newUser._id, res);
             await  newUser.save();
         res.status(201).json({
-            _id:  newUser._id,
+            id:  newUser._id,
             firstName: newUser.firstName,
             lastName: newUser.lastName,
             email: newUser.email,
@@ -72,7 +72,7 @@ export const login = async (req, res) => {
 
         generateTokenAndSetCookie(user._id, res);
         res.status(200).json({
-            id: user._id,
+            _id: user._id,
             firstName:  user.firstName,
             lastName:  user.lastName,
             email:  user.email,
